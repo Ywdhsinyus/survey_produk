@@ -10,6 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
 
+  smooth_page_indicator: ^1.1.0
+
   # ── Unit 003: Database & Persistence ──────────────
   sqflite: ^2.3.0
   shared_preferences: ^2.2.2

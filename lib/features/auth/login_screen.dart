@@ -5,6 +5,8 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/user_model.dart';
 import '../../data/repositories/user_repository.dart';
 import '../home/home_screen.dart';
+import '../../widgets/custom_button.dart';
+import '../../widgets/input_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -19,7 +21,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordCtrl = TextEditingController();
   final _userRepo = UserRepository();
 
-  bool _obscurePassword = true;
   bool _isLoading = false;
 
   @override
@@ -127,55 +128,68 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 20),
 
                         // Username
-                        TextFormField(
+                        CustomTextField(
                           controller: _usernameCtrl,
-                          decoration: const InputDecoration(
-                            labelText: 'Username',
-                            prefixIcon: Icon(Icons.person_outline),
-                          ),
+                          label: 'Username',
+                          icon: Icons.person_outline,
                           validator: (v) =>
-                              (v == null || v.isEmpty) ? 'Username wajib diisi' : null,
-                          textInputAction: TextInputAction.next,
+                          (v == null || v.isEmpty) ? 'Username wajib diisi' : null,
                         ),
                         const SizedBox(height: 16),
 
                         // Password
-                        TextFormField(
+                        PasswordTextField(
                           controller: _passwordCtrl,
-                          obscureText: _obscurePassword,
-                          decoration: InputDecoration(
-                            labelText: 'Password',
-                            prefixIcon: const Icon(Icons.lock_outline),
-                            suffixIcon: IconButton(
-                              icon: Icon(_obscurePassword
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined),
-                              onPressed: () => setState(
-                                  () => _obscurePassword = !_obscurePassword),
-                            ),
-                          ),
+                          label: 'Password',
                           validator: (v) =>
-                              (v == null || v.isEmpty) ? 'Password wajib diisi' : null,
-                          onFieldSubmitted: (_) => _login(),
+                          (v == null || v.isEmpty) ? 'Password wajib diisi' : null,
                         ),
                         const SizedBox(height: 24),
 
-                        // Tombol Masuk
-                        SizedBox(
-                          height: 48,
-                          child: ElevatedButton.icon(
-                            onPressed: _isLoading ? null : _login,
-                            icon: _isLoading
-                                ? const SizedBox(
-                                    width: 18,
-                                    height: 18,
-                                    child: CircularProgressIndicator(
-                                        strokeWidth: 2, color: Colors.white),
-                                  )
-                                : const Icon(Icons.login),
-                            label: Text(_isLoading ? 'Memproses...' : 'MASUK'),
-                          ),
+                        // BUTTON MASUK ASLI
+                        PrimaryButton(
+                          text: _isLoading ? 'Memproses...' : 'MASUK',
+                          isLoading: _isLoading,
+                          onPressed: _login,
                         ),
+
+                        const SizedBox(height: 16),
+
+                        /*
+                        // NORMAL
+                        PrimaryButton(
+                          text: 'Normal',
+                          onPressed: () {},
+                        ),
+
+                        const SizedBox(height: 10),
+
+                        // CUSTOM WARNA HIJAU
+                        PrimaryButton(
+                          text: 'Custom Size',
+                          onPressed: () {},
+                          height: 40,
+                          width: 200,
+                          backgroundColor: Colors.green,
+                        ),
+
+                        const SizedBox(height: 10),
+
+                        // LOADING
+                        PrimaryButton(
+                          text: 'Loading',
+                          onPressed: () {},
+                          isLoading: true,
+                        ),
+
+                        const SizedBox(height: 10),
+
+                        // DISABLED
+                        PrimaryButton(
+                          text: 'Disabled',
+                          onPressed: null,
+                        ),*/
+
                       ],
                     ),
                   ),

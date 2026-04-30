@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/app_constants.dart';
 import '../auth/login_screen.dart';
 import '../home/home_screen.dart';
+import '../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -31,17 +32,33 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _checkSession() async {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
+
     final prefs = await SharedPreferences.getInstance();
+
+    // CEK ONBOARDING
+    final onboardingDone = prefs.getBool('onboarding_done') ?? false;
+
+    if (!onboardingDone) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const OnboardingScreen(),
+        ),
+      );
+      return;
+    }
+
+    // LOGIN LAMA
     final userId = prefs.getInt(AppConstants.keyLoggedInUserId);
-    if (!mounted) return;
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (_) => userId != null ? const HomeScreen() : const LoginScreen(),
+        builder: (_) =>
+        userId != null ? const HomeScreen() : const LoginScreen(),
       ),
     );
   }
-
   @override
   void dispose() {
     _controller.dispose();

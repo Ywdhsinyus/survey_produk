@@ -9,6 +9,7 @@ import '../../widgets/network_status_chip.dart';
 import '../about/about_screen.dart';
 import '../stores/daftar_toko_screen.dart';
 import '../stores/form_toko_screen.dart';
+import '../notification/notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -53,6 +54,44 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Survey Produk'),
         actions: [
           const NetworkStatusChip(),
+
+          // NOTIFIKASI
+          Stack(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.notifications),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const NotificationScreen(),
+                    ),
+                  );
+                },
+              ),
+
+              // BADGE
+              Positioned(
+                right: 10,
+                top: 10,
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: const BoxDecoration(
+                    color: Colors.red,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Text(
+                    '3',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+
           IconButton(
             icon: const Icon(Icons.info_outline),
             tooltip: 'Tentang',
