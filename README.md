@@ -288,3 +288,30 @@ Project ini dilisensikan di bawah [MIT License](LICENSE).
 
 **ghendraw**  
 🔗 GitHub: [@ghendraw](https://github.com/ghendraw)
+
+
+## Screenshot Aplikasi
+
+### Halaman Onboard (tugas 16)
+![Onboard](assets/screenshots/onboard1.jpeg)
+
+### Halaman Onboard 2 (tugas 16)
+![Onboard](assets/screenshots/onboard2.jpeg)
+
+### Halaman Onboard 3 (tugas 16)
+![Onboard](assets/screenshots/onboard3.jpeg)
+
+### Halaman Login 1 (tugas 17)
+![Login](assets/screenshots/login1.jpeg)
+
+### Halaman Login 2 (tugas 17)
+![Login](assets/screenshots/login2.jpeg)
+
+### Halaman Login 3 (tugas 17)
+![Login](assets/screenshots/login3-custombuttoninputfield.jpeg)
+
+### Halaman Notifikasi (tugas 18)
+![Notifikasi](assets/screenshots/notifikasi1.jpeg)
+
+### Halaman Notifikasi 2 (tugas 18)
+![Notifikasi](assets/screenshots/notifikasi2.jpeg)
