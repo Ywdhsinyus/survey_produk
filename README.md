@@ -315,3 +315,17 @@ Project ini dilisensikan di bawah [MIT License](LICENSE).
 
 ### Halaman Notifikasi 2 (tugas 18)
 ![Notifikasi](assets/screenshots/notifikasi2.jpeg)
+
+## Tugas Perbaikan
+
+### Dashboard (Tugas 4)
+![Dashboard](assets/screenshots/tugasno4.jpeg)
+
+### Riwayat Survei 1 (Tugas 6)
+![Riwayat](assets/screenshots/tugasno6_1.jpeg)
+
+### Riwayat Survei 2 (Tugas 6)
+![Riwayat](assets/screenshots/tugasno6_2.jpeg)
+
+### Riwayat Survei 3 (Tugas 6)
+![Riwayat](assets/screenshots/tugasno6_3.jpeg)
