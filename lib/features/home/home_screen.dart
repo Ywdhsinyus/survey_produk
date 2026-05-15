@@ -10,6 +10,7 @@ import '../about/about_screen.dart';
 import '../stores/daftar_toko_screen.dart';
 import '../stores/form_toko_screen.dart';
 import '../notification/notification_screen.dart';
+import '../history/history_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -102,62 +103,161 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: _loadData,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // ── Salam ─────────────────────────────────────
-            Text(
-              'Selamat datang,',
-              style: TextStyle(fontSize: 14, color: AppTheme.textSecondary),
+
+            // HEADER
+            RichText(
+              text: const TextSpan(
+                style: TextStyle(
+                  fontSize: 24,
+                  color: Colors.black,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'Selamat Datang,\n',
+                  ),
+                  TextSpan(
+                    text: 'Budi Santoso',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            Text(
-              _namaPetugas,
-              style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.textPrimary),
-            ),
+
+            const SizedBox(height: 8),
+
             Text(
               DateFormatter.toLongDisplay(DateFormatter.todayDb()),
-              style: TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+              style: TextStyle(
+                fontSize: 13,
+                color: AppTheme.textSecondary,
+              ),
             ),
+
             const SizedBox(height: 24),
 
-            // ── Ringkasan Statistik ────────────────────────
+            // 2 CARD STATISTIK
             Row(
               children: [
+
                 Expanded(
                   child: _StatCard(
-                    icon: Icons.store,
-                    label: 'Total Toko',
-                    value: _isLoading ? '...' : '$_totalToko',
+                    icon: Icons.assignment,
+                    label: 'Survei Hari Ini',
+                    value: '12',
                     color: AppTheme.primary,
                   ),
                 ),
+
                 const SizedBox(width: 12),
+
                 Expanded(
                   child: _StatCard(
-                    icon: Icons.assignment_turned_in,
-                    label: 'Kunjungan\nBulan Ini',
-                    value: _isLoading ? '...' : '$_totalKunjunganBulanIni',
+                    icon: Icons.analytics,
+                    label: 'Total Bulan Ini',
+                    value: '87',
                     color: AppTheme.accent,
                   ),
                 ),
               ],
             ),
+
             const SizedBox(height: 28),
 
-            // ── Tombol Aksi ───────────────────────────────
+            // SURVEI TERBARU
+            const Text(
+              'Survei Terbaru',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textPrimary,
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.store),
+                title: const Text('Survey Toko Makmur'),
+                subtitle: const Text('Hari ini'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {},
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.store),
+                title: const Text('Survey Toko Sentosa'),
+                subtitle: const Text('Kemarin'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {},
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.store),
+                title: const Text('Survey Toko Jaya'),
+                subtitle: const Text('2 hari lalu'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {},
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // BUTTON
+            SizedBox(
+              width: double.infinity,
+
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.add),
+
+                label: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 14),
+                  child: Text(
+                    'Mulai Survei Baru',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Mulai Survei Baru'),
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            const SizedBox(height: 30),
+
+            // AKSI CEPAT (FITUR LAMA)
             const Text(
               'Aksi Cepat',
               style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.textPrimary),
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: AppTheme.textPrimary,
+              ),
             ),
+
             const SizedBox(height: 12),
+
             _ActionButton(
               icon: Icons.store_mall_directory_outlined,
               label: 'Lihat Daftar Toko',
@@ -165,12 +265,16 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () async {
                 await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const DaftarTokoScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const DaftarTokoScreen(),
+                  ),
                 );
                 _loadData();
               },
             ),
+
             const SizedBox(height: 10),
+
             _ActionButton(
               icon: Icons.add_business_outlined,
               label: 'Tambah Toko Baru',
@@ -178,9 +282,27 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: () async {
                 await Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const FormTokoScreen()),
+                  MaterialPageRoute(
+                    builder: (_) => const FormTokoScreen(),
+                  ),
                 );
                 _loadData();
+              },
+            ),
+
+            const SizedBox(height: 10),
+
+            _ActionButton(
+              icon: Icons.history,
+              label: 'Riwayat Survei',
+              subtitle: 'Lihat data survei sebelumnya',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const HistoryScreen(),
+                  ),
+                );
               },
             ),
           ],
